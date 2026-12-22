@@ -20,7 +20,7 @@ A simple student management web app built with Django. It supports full CRUD ope
 3. Run migrations: python manage.py migrate
 4. Create an admin user: python manage.py createsuperuser
 5. Start the server: python manage.py runserver
-6. Open http://127.0.0.1:8000 in your browser
+6. Open [http://127.0.0.1:8000](https://django-student-portal-ay0m.onrender.com/) in your browser
 
 ## Author
 Kshitij Kumar Yadav
