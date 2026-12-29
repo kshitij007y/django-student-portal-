@@ -41,8 +41,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,Segoe 
       {% for e in form.non_field_errors %}<p class="err">{{ e }}</p>{% endfor %}
       <p>
         <label for="id_username">Username</label>
-        <input type="text" name="username" id="id_username" required autofocus>
+        <input type="text" name="username" id="id_username" autocomplete="off" required autofocus>
         {% for e in form.username.errors %}<span class="err">{{ e }}</span>{% endfor %}
+      </p>
+            <p>
+              <label for="id_email">Email</label>
+        <input type="email" name="email" id="id_email" autocomplete="email" required>
+        {% for e in form.email.errors %}<span class="err">{{ e }}</span>{% endfor %}
       </p>
       <p>
         <label for="id_password1">Password</label>
@@ -52,7 +57,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,Segoe 
       </p>
       <p>
         <label for="id_password2">Confirm password</label>
-        <input type="password" name="password2" id="id_password2" required>
+        <input type="password" name="password2" id="id_password2" autocomplete="new-password" required>
         {% for e in form.password2.errors %}<span class="err">{{ e }}</span>{% endfor %}
       </p>
       <button class="submit" type="submit">Create account</button>

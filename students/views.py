@@ -1,9 +1,9 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .forms import StudentForm
+from .forms import StudentForm, SignupForm
 from .models import Student
 from django.contrib.auth.decorators import login_required
 
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import UserCreationForm #it doesn't make any changes I used it when I don't added mail option
 @login_required
 def student_list(request):
     students = Student.objects.filter(owner=request.user)
@@ -45,10 +45,10 @@ def home(request):
 
 def signup(request):
     if request.method == 'POST':
-        form = UserCreationForm(request.POST)
+        form = SignupForm(request.POST)
         if form.is_valid():
             form.save()
             return redirect('login')
     else:
-        form = UserCreationForm()
+        form = SignupForm()
     return render(request, 'students/signup.html', {'form': form})
